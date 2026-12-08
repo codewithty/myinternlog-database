@@ -1,0 +1,53 @@
+Table interns {
+  intern_id integer [pk]
+  intern_first_name varchar(50) [not null]
+  intern_last_name varchar(50) [not null]
+  intern_email varchar(100) [not null, unique]
+}
+
+Table internships {
+  intern_id integer [not null, ref: > interns.intern_id]
+  internship_id integer [pk]
+  internship_company varchar(100) [not null]
+  internship_role varchar(75) [not null]
+  internship_start_date date [not null]
+  internship_end_date date
+}
+
+Table notes {
+  internship_id integer [not null, ref: > internships.internship_id]
+  note_id integer [pk]
+  note_title varchar(50) [not null]
+  note_date date [not null]
+  note_text varchar(1024) [not null]
+  note_numbered_result varchar(1024)
+}
+
+Table tags {
+  tag_id integer [pk]
+  tag_name varchar(100) [not null, unique]
+}
+
+Table notes_tags {
+  note_id integer  [not null, ref: > notes.note_id]
+  tag_id integer [not null, ref: > tags.tag_id]
+
+  indexes {
+    (note_id, tag_id) [pk]
+  }
+}
+
+Table bullets {
+  bullet_id integer [pk]
+  bullet_text varchar(1024) [not null]
+  bullet_date date [not null]
+}
+
+Table bullets_notes {
+  bullet_id integer [not null, ref: > bullets.bullet_id]
+  note_id integer [not null, ref: > notes.note_id]
+
+  indexes {
+    (bullet_id, note_id) [pk]
+  }
+}
