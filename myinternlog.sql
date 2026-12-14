@@ -65,3 +65,25 @@ CREATE TABLE bullets_notes (
  FOREIGN KEY(bullet_id) REFERENCES bullets(bullet_id),
  FOREIGN KEY(note_id) REFERENCES notes(note_id)
 );
+
+INSERT INTO interns (intern_id, intern_first_name , intern_last_name , intern_email)
+VALUES
+ (1, 'Mina' , 'Ramsey' , 'mina@example.com'),
+ (2, 'Alan' , 'Nala' , 'alan@example.com'),
+ (3, 'David' , 'Hasselhoff', 'david@example.com'),
+ (4, 'Tyler' , 'Riishee' , 'tyler@example.com'),
+ (5, 'Tali' , 'ave' , 'tali@example.com');
+ 
+ INSERT INTO tags(tag_id, tag_name)
+ VALUES
+ (1, 'Python'),
+ (2, 'Research'),
+ (3, 'Deadline'),
+ (4, 'Practice'),
+ (5, 'Presentation');
+ 
+ INSERT INTO bullets (bullet_id, bullet_text, bullet_date)
+ VALUES
+ (4, 'Increased responsiveness', '2026-08-14'),
+ (1, 'Cut load time from 4s to 1s', '2026-10-24');
+ 
