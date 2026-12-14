@@ -87,3 +87,10 @@ VALUES
  (4, 'Increased responsiveness', '2026-08-14'),
  (1, 'Cut load time from 4s to 1s', '2026-10-24');
  
+ INSERT INTO internships(internship_id, internship_company, internship_role, internship_start_date, internship_end_date, intern_id)
+VALUES
+(1, 'Lockheed Martin' , 'Software Engineer' , '2026-10-23' , NULL, 1),
+(2, 'Google' , 'Software Engineer' , '2026-08-14' , NULL , 4),
+(3, 'NVIDIA' , 'Forward Deployed Engineer' , '2026-09-24' , NULL, 3),
+(4, 'Anthropic' , 'AI Engineer' , '2026-06-22' ,'2026-08-20' , 5),
+(5, 'New York Times' , 'IOS Developer' , '2026-06-05' , '2026-10-27' , 5);
