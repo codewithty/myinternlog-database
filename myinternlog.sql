@@ -82,10 +82,12 @@ VALUES
  (4, 'Practice'),
  (5, 'Presentation');
  
- INSERT INTO bullets (bullet_id, bullet_text, bullet_date)
- VALUES
+INSERT INTO bullets (bullet_id, bullet_text, bullet_date)
+VALUES
  (4, 'Increased responsiveness', '2026-08-14'),
- (1, 'Cut load time from 4s to 1s', '2026-10-24');
+ (1, 'Cut load time from 4s to 1s', '2026-10-24'),
+ (2, 'Automated server log cleanup in Python, saving 2 hours per week', '2026-11-03'),
+ (3, 'Built a Python script that scored 50 model outputs for an AI agent evaluation', '2026-06-25');
  
  INSERT INTO internships(internship_id, internship_company, internship_role, internship_start_date, internship_end_date, intern_id)
 VALUES
@@ -94,3 +96,27 @@ VALUES
 (3, 'NVIDIA' , 'Forward Deployed Engineer' , '2026-09-24' , NULL, 3),
 (4, 'Anthropic' , 'AI Engineer' , '2026-06-22' ,'2026-08-20' , 5),
 (5, 'New York Times' , 'IOS Developer' , '2026-06-05' , '2026-10-27' , 5);
+
+INSERT INTO notes(note_id, note_title, note_date, note_text, note_numbered_result, internship_id)
+VALUES
+(1, 'First Win', '2026-08-14' , 'First real win at the internship!' , NULL , 2),
+(2, 'Getting more comfortable' , '2026-08-20' , 'Improved readability across 5 different pages' , '5 pages' , 2),
+(3,'Dream Job', '2026-10-23' , 'Finally a real engineer' , NULL, 1),
+(4, 'Sped up the dashboard', '2026-10-24', 'Cached API calls so the dashboard loads faster', '4s to 1s', 1),
+(5, 'Log cleanup script', '2026-10-26', 'Wrote a Python script that cleans the server logs', '2 hours saved per week', 1),
+(6, 'Sprint deadline', '2026-10-28', 'Finished my ticket before the sprint deadline', NULL, 1),
+(7, 'Team demo', '2026-10-30', 'Presented my dashboard work to the team', NULL, 1),
+(8, 'Testing practice', '2026-11-02', 'Practiced writing Python tests with pytest', '12 tests written', 1),
+(9, 'First PR approved', '2026-08-27', 'Got my first pull request approved before the deadline', NULL, 2),
+(10, 'Onboarding', '2026-06-10', 'Set up the iOS project and ran it locally', NULL, 5),
+(11, 'Agent eval research', '2026-06-24', 'Read papers on how to evaluate AI agents', NULL, 4),
+(12, 'Eval scoring script', '2026-06-24', 'Wrote a Python script to score model outputs', '50 outputs scored', 4);
+
+INSERT INTO notes_tags (note_id, tag_id)
+VALUES
+(1, 4), (2, 1), (4, 1), (4, 2), (5, 1), (6, 3), (7, 5),
+(8, 1), (8, 4), (9, 3), (10, 4), (11, 2), (12, 1);
+
+INSERT INTO bullets_notes (bullet_id, note_id)
+VALUES
+(1, 4), (2, 5), (3, 11), (3, 12), (4, 1);
