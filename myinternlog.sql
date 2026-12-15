@@ -120,3 +120,11 @@ VALUES
 INSERT INTO bullets_notes (bullet_id, note_id)
 VALUES
 (1, 4), (2, 5), (3, 11), (3, 12), (4, 1);
+
+SELECT tag_name,
+COUNT(*) AS times_used
+FROM notes_tags
+INNER JOIN tags ON notes_tags.tag_id = tags.tag_id
+GROUP BY tags.tag_id, tag_name
+ORDER BY times_used DESC, tag_name;
+--- Finds Which tags were used the most across notes
