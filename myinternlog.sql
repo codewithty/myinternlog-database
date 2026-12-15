@@ -128,3 +128,11 @@ INNER JOIN tags ON notes_tags.tag_id = tags.tag_id
 GROUP BY tags.tag_id, tag_name
 ORDER BY times_used DESC, tag_name;
 --- Finds Which tags were used the most across notes
+
+SELECT intern_first_name, COUNT(DISTINCT note_date) AS date_logged
+FROM interns
+LEFT JOIN internships ON interns.intern_id=internships.intern_id
+LEFT JOIN notes ON internships.internship_id=notes.internship_id
+GROUP BY interns.intern_id,intern_first_name
+ORDER BY date_logged DESC, intern_first_name;
+--whats days did each intern log
