@@ -121,18 +121,26 @@ INSERT INTO bullets_notes (bullet_id, note_id)
 VALUES
 (1, 4), (2, 5), (3, 11), (3, 12), (4, 1);
 
+--- Finds Which tags were used the most across notes
 SELECT tag_name,
 COUNT(*) AS times_used
 FROM notes_tags
 INNER JOIN tags ON notes_tags.tag_id = tags.tag_id
 GROUP BY tags.tag_id, tag_name
 ORDER BY times_used DESC, tag_name;
---- Finds Which tags were used the most across notes
 
+--number of different days logged
 SELECT intern_first_name, COUNT(DISTINCT note_date) AS date_logged
 FROM interns
 LEFT JOIN internships ON interns.intern_id=internships.intern_id
 LEFT JOIN notes ON internships.internship_id=notes.internship_id
 GROUP BY interns.intern_id,intern_first_name
 ORDER BY date_logged DESC, intern_first_name;
---whats days did each intern log
+
+-- check for bullets with no measured result for xyz output 
+SELECT bullet_text
+FROM bullets
+INNER JOIN bullets_notes ON bullets.bullet_id = bullets_notes.bullet_id
+INNER JOIN notes ON notes.note_id = bullets_notes.note_id
+GROUP BY bullets.bullet_id,bullet_text
+HAVING COUNT(note_numbered_result) = 0;
